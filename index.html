@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Afifa! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff4d6d; --dark-pink: #c9184a; --bg: #fff0f3; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: var(--bg); text-align: center; color: #590d22; overflow-x: hidden; }
+        .screen { min-height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; position: relative; }
+        #screen1 { display: flex; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--dark-pink); }
+        .btn { background: var(--pink); color: white; border: none; padding: 15px 30px; border-radius: 50px; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 15px rgba(255,77,109,0.3); }
+
+        .star { font-size: 40px; cursor: pointer; margin: 10px; display: inline-block; animation: float 2s infinite ease-in-out; }
+        @keyframes float { 50% { transform: translateY(-10px); } }
+        #memory-box { font-weight: bold; color: var(--dark-pink); margin: 20px; min-height: 24px; font-style: italic; }
+
+        #scratch-container { position: relative; width: 300px; height: 150px; background: white; border: 2px solid var(--pink); margin: 20px auto; border-radius: 10px; overflow: hidden; }
+        #scratch-canvas { position: absolute; top: 0; left: 0; touch-action: none; cursor: crosshair; }
+        .hidden-msg { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-weight: bold; padding: 10px; box-sizing: border-box; color: var(--dark-pink); }
+
+        .credits-box { height: 200px; overflow: hidden; position: relative; width: 100%; max-width: 300px; background: white; border-radius: 10px; padding: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .credits-content { position: absolute; width: 100%; animation: scrollUp 15s linear forwards; }
+        @keyframes scrollUp { from { top: 100%; } to { top: -150%; } }
+
+        .flying-element { position: absolute; bottom: -50px; animation: flyUp 5s linear forwards; opacity: 0; font-size: 30px; }
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        #final-message {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.95); color: var(--dark-pink);
+            font-family: 'Dancing Script', cursive; font-size: 2.2rem;
+            display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="screen1" class="screen">
+        <h1>Happy Birthday Afifa! 🎂</h1>
+        <button class="btn" onclick="startExperience()">Afifa, tap for a surprise!</button>
+    </section>
+
+    <section id="screen2" class="screen">
+        <h2>Level 2: The Cake 🎂</h2>
+        <div style="font-size:100px; cursor:pointer;" onclick="nextScreen(3)">🎂</div>
+        <p>Afifa, tap the cake to cut it!</p>
+    </section>
+
+    <section id="screen3" class="screen">
+        <h2>Level 3: Memory Lane 🌟</h2>
+        <div id="memory-box">Tap a star to reveal a message!</div>
+        <div>
+            <span class="star" onclick="showMem('Thanks for being the best sister! ✨')">⭐</span>
+            <span class="star" onclick="showMem('It\'s your special day, Afifa! 🎉')">⭐</span>
+        </div>
+        <button class="btn" onclick="nextScreen(4)">Go to Level 4</button>
+    </section>
+
+    <section id="screen4" class="screen">
+        <h2>Level 4: Scratch Card 🎁</h2>
+        <p>Scratch to reveal your gift message!</p>
+        <div id="scratch-container">
+            <div class="hidden-msg">Gift enjoy karo, Afifa! 🥳</div>
+            <canvas id="scratch-canvas" width="300" height="150"></canvas>
+        </div>
+        <button class="btn" onclick="nextScreen(6)">Next Level</button>
+    </section>
+
+    <section id="screen6" class="screen">
+        <h2>Level 6: The Grand Finale 📜</h2>
+        <div class="credits-box">
+            <div class="credits-content">
+                <p>My Dearest Sister Afifa,</p>
+                <p>You are a very special person in my life.</p>
+                <p>In this world of fakes, I am lucky to have a
